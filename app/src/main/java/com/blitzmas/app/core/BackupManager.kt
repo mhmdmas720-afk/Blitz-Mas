@@ -44,7 +44,7 @@ class BackupManager(context: Context) {
     fun createBackup(source: File, customName: String): Result<BackupItem> = runCatching {
         require(source.exists() && source.isFile) { "Source file not found: ${source.name}" }
         val safeName = customName.trim().ifEmpty { "backup" }
-            .replace(Regex("[^a-zA-Z0-9_\-\u0600-\u06FF ]"), "")
+            .replace(Regex("[^a-zA-Z0-9_\u0600-\u06FF -]"), "")
             .replace(" ", "_")
         val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
         val ext = source.extension.ifEmpty { "dat" }
